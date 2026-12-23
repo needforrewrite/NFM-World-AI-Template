@@ -34,7 +34,12 @@ The command starts a PvP race where every opponent uses your AI with those param
 ## Writing the driver
 
 `RunAi` is called every tick (63 a second). Write the car's whole `Control` each time: inputs are not cleared for you.
-Declare settings with `[assembly: AiParameter]` and read them from `Parameters`.
+Declare settings with `[assembly: AiParameter]` and read them from `Parameters`. The campaign editor shows `Values` as
+a dropdown, and a number with `Min` and `Max` as a slider moving in steps of `Increment` (1 unless set; use a fraction
+for decimals) that rests at `Default`. `CampSpots = true` offers the
+stage's camp spots (`CurrentStage.StageLoader.CampSpots`) and stores the chosen ids separated by commas. Anything else
+is a text field. Campaign files can hold other values, so check
+what you read.
 
 ## Using it elsewhere
 

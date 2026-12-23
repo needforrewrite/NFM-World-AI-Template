@@ -6,8 +6,8 @@ using NFMWorldLibrary.Gamemodes;
 using NFMWorldLibrary.Plugins;
 
 [assembly: Ai(Name = "My AI", Description = "Follows the stage's AI path.")]
-[assembly: AiParameter("lookahead", Description = "Distance at which the next path point is taken.")]
-[assembly: AiParameter("brakeInTurns", Values = "on|off", Description = "Brakes before sharp turns.")]
+[assembly: AiParameter("lookahead", Min = 200, Max = 4000, Increment = 50, Default = 1200, Description = "Distance at which the next path point is taken.")]
+[assembly: AiParameter("brakeInTurns", Values = ["on", "off"], Description = "Brakes before sharp turns.")]
 
 namespace MyPlugin;
 
